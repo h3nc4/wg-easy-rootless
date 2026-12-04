@@ -13,7 +13,6 @@ on:
   pull_request:
     branches:
       - "main"
-      - "deps"
     paths:
       - "Dockerfile"
       - "ambient-caps.c"
