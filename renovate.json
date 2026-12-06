@@ -1,11 +1,30 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "extends": ["config:best-practices"],
+  "extends": ["config:best-practices", "github>h3nc4/deps-branch-action"],
+  "baseBranchPatterns": ["deps", "main"],
   "reviewers": ["h3nc4"],
   "assignAutomerge": true,
   "prConcurrentLimit": 0,
   "prHourlyLimit": 0,
   "packageRules": [
+    {
+      "description": "Only the upstream wg-easy mirror goes straight to main",
+      "matchBaseBranches": ["main"],
+      "matchPackageNames": ["!ghcr.io/wg-easy/wg-easy"],
+      "enabled": false
+    },
+    {
+      "description": "No lock file maintenance against main",
+      "matchBaseBranches": ["main"],
+      "matchUpdateTypes": ["lockFileMaintenance"],
+      "enabled": false
+    },
+    {
+      "description": "The upstream wg-easy mirror never goes through deps",
+      "matchBaseBranches": ["deps"],
+      "matchPackageNames": ["ghcr.io/wg-easy/wg-easy"],
+      "enabled": false
+    },
     {
       "description": "Auto-merge all minor, patch, pin, and digest updates",
       "matchUpdateTypes": ["minor", "patch", "pin", "digest"],
