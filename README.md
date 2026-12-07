@@ -22,7 +22,7 @@ This was proposed upstream as [wg-easy#2898](https://github.com/wg-easy/wg-easy/
 ```yaml
 services:
   wg-easy:
-    image: h3nc4/wg-easy-rootless:latest
+    image: docker.io/h3nc4/wg-easy-rootless:latest
     container_name: wg-easy
     volumes:
       - etc_wireguard:/etc/wireguard
@@ -57,7 +57,7 @@ The image's `/etc/wireguard` belongs to `65534:65534`, and Docker copies that ow
 
 ## Tags
 
-Each image is named after the upstream release it rebuilds, so `h3nc4/wg-easy-rootless:15.5.0` is wg-easy 15.5.0. The newest release is also tagged `15.5`, `15` and `latest`. Releases from 15.2.0 on are published. The patch fails on older ones, which lack `awg-quick` or change the lines it edits.
+Each image is named after the upstream release it rebuilds, so `docker.io/h3nc4/wg-easy-rootless:15.5.0` is wg-easy 15.5.0. The newest release is also tagged `15.5`, `15` and `latest`. Releases from 15.2.0 on are published. The patch fails on older ones, which lack `awg-quick` or change the lines it edits.
 
 Renovate opens a pull request for each new upstream release, and its merge publishes the matching image. A past release is published by running the "Publish Docker Image" workflow by hand with that version, which pushes its exact tag and leaves `latest` alone.
 
@@ -66,7 +66,7 @@ Renovate opens a pull request for each new upstream release, and its merge publi
 A volume created by the upstream image belongs to root. Stop the container and hand the volume to the image's user before the first start:
 
 ```shell
-docker run --rm -v <volume>:/etc/wireguard alpine chown -R 65534:65534 /etc/wireguard
+docker run --rm -v <volume>:/etc/wireguard docker.io/library/alpine chown -R 65534:65534 /etc/wireguard
 ```
 
 A bind mount needs the same `chown` on its directory. To run as another UID, set `user:` and give the volume to that UID instead.
@@ -99,7 +99,7 @@ The image still runs as root with `user: "0:0"`, with the same capabilities upst
 ## Building
 
 ```shell
-docker build -t h3nc4/wg-easy-rootless .
+docker build -t docker.io/h3nc4/wg-easy-rootless .
 ```
 
 The build fails when an upstream release changes the lines around `auto_su` in `wg-quick` or `awg-quick`, since the patch applies with `--fuzz=0`. A moved line stops the build rather than reaching a VPN that never comes up.
@@ -107,7 +107,7 @@ The build fails when an upstream release changes the lines around `auto_su` in `
 `scripts/smoke-test.sh` starts a built image as `65534` with `NET_ADMIN` and `NET_RAW` on a read-only root and fails unless wg-easy reports healthy with `wg0` up. The workflow runs it before any push:
 
 ```shell
-./scripts/smoke-test.sh h3nc4/wg-easy-rootless
+./scripts/smoke-test.sh docker.io/h3nc4/wg-easy-rootless
 ```
 
 ## License

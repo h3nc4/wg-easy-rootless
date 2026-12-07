@@ -15,7 +15,7 @@
 # along with wg-easy rootless.  If not, see <https://www.gnu.org/licenses/>.
 
 ################################################################################
-FROM alpine:3.25@sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc AS ambient-caps
+FROM docker.io/library/alpine:3.25@sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc AS ambient-caps
 
 RUN apk add --no-cache build-base linux-headers
 
