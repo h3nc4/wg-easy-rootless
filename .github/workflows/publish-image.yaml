@@ -96,11 +96,11 @@ jobs:
         run: |
           {
             echo "list<<EOF"
-            echo "${IMAGE}:${VERSION}"
+            echo "docker.io/${IMAGE}:${VERSION}"
             if [ "${EVENT}" != "workflow_dispatch" ]; then
-              echo "${IMAGE}:${MINOR}"
-              echo "${IMAGE}:${MAJOR}"
-              echo "${IMAGE}:latest"
+              echo "docker.io/${IMAGE}:${MINOR}"
+              echo "docker.io/${IMAGE}:${MAJOR}"
+              echo "docker.io/${IMAGE}:latest"
             fi
             echo "EOF"
           } >>"${GITHUB_OUTPUT}"
